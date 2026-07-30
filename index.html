@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Intelligent Ticket Management System</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>🎯 Intelligent Ticket Management System</h1>
+
+        <!-- Dark Mode Toggle -->
+
+        <div class="theme-switch">
+
+            <label class="switch">
+
+                <input type="checkbox" id="darkModeToggle">
+
+                <span class="slider"></span>
+
+            </label>
+
+            <span class="theme-text">
+                🌙 Dark Mode
+            </span>
+
+        </div>
+
+        <!-- KPI CARDS -->
+
+        <div class="cards">
+
+            <div class="card total">
+                <h2 id="totalTickets">0</h2>
+                <p>Total Tickets</p>
+            </div>
+
+            <div class="card resolved">
+                <h2 id="resolvedTickets">0</h2>
+                <p>Resolved</p>
+            </div>
+
+            <div class="card open">
+                <h2 id="openTickets">0</h2>
+                <p>Open Tickets</p>
+            </div>
+
+            <div class="card breach">
+                <h2 id="slaBreached">0</h2>
+                <p>SLA Breached</p>
+            </div>
+
+            <div class="card compliance">
+                <h2 id="compliance">100%</h2>
+                <p>SLA Compliance</p>
+            </div>
+
+        </div>
+
+        <!-- ADD NEW TICKET -->
+
+        <div class="form-section">
+
+            <h2>🎫 Add New Ticket</h2>
+
+            <input type="date" id="createdDate">
+
+            <input type="date" id="resolvedDate">
+
+            <input
+                type="text"
+                id="incidentNo"
+                placeholder="Incident Number">
+
+            <input
+                type="text"
+                id="userName"
+                placeholder="User Name">
+
+            <input
+                type="text"
+                id="location"
+                placeholder="Location">
+
+            <textarea
+                id="issue"
+                placeholder="Issue Description"></textarea>
+
+            <select id="priority">
+                <option>P1</option>
+                <option>P2</option>
+                <option>P3</option>
+                <option selected>P4</option>
+            </select>
+
+            <select id="status">
+                <option>Open</option>
+                <option>Resolved</option>
+            </select>
+
+            <button onclick="saveTicket()">
+                Save Ticket
+            </button>
+
+        </div>
+
+        <!-- TICKET RECORDS -->
+
+        <h2 class="records-title">
+            📋 Ticket Records
+        </h2>
+
+        <!-- FILTERS -->
+
+        <div class="filters">
+
+            <button onclick="filterTickets('ALL')">
+                All
+            </button>
+
+            <button onclick="filterTickets('Open')">
+                Open
+            </button>
+
+            <button onclick="filterTickets('Resolved')">
+                Resolved
+            </button>
+
+            <button onclick="filterTickets('Breached')">
+                Breached
+            </button>
+
+        </div>
+
+        <!-- SEARCH + EXPORT -->
+
+        <div class="search-export">
+
+            <input
+                type="text"
+                id="searchBox"
+                placeholder="🔍 Search Incident Number"
+                onkeyup="searchTicket()">
+
+            <button
+                class="export-btn"
+                onclick="exportExcel()">
+
+                📊 Export Report
+
+            </button>
+
+        </div>
+
+        <!-- TABLE -->
+
+        <table>
+
+            <thead>
+
+                <tr>
+                    <th>Incident</th>
+                    <th>User</th>
+                    <th>Location</th>
+                    <th>Created</th>
+                    <th>Resolved</th>
+                    <th>Priority</th>
+                    <th>Ticket Age</th>
+                    <th>SLA Days</th>
+                    <th>SLA Status</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+
+            </thead>
+
+            <tbody id="ticketTable">
+
+            </tbody>
+
+        </table>
+
+        <!-- FOOTER -->
+
+        <footer>
+            🚀 Developed by Sandeep © 2026
+        </footer>
+
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
