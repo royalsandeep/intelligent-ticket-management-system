@@ -120,7 +120,7 @@ function clearForm() {
     document.getElementById("status").value = "Open";
 }
 
-/* RENDER TICKETS */
+/* RENDER TABLE */
 
 function renderTickets(data = tickets) {
 
@@ -175,7 +175,7 @@ function deleteTicket(index) {
     renderTickets();
 }
 
-/* SEARCH */
+/* SEARCH ALL FIELDS */
 
 function searchTicket() {
 
@@ -183,13 +183,17 @@ function searchTicket() {
         document
             .getElementById("searchBox")
             .value
-            .toLowerCase();
+            .toLowerCase()
+            .trim();
 
     const filtered =
         tickets.filter(ticket =>
-            ticket.incidentNo
+
+            Object.values(ticket)
+                .join(" ")
                 .toLowerCase()
                 .includes(keyword)
+
         );
 
     renderTickets(filtered);
@@ -202,7 +206,6 @@ function filterTickets(type) {
     if (type === "ALL") {
 
         renderTickets();
-
         return;
     }
 
@@ -215,7 +218,6 @@ function filterTickets(type) {
             );
 
         renderTickets(breachedTickets);
-
         return;
     }
 
@@ -257,19 +259,25 @@ function updateDashboard() {
                 ((total - breached) / total) * 100
             );
 
-    document.getElementById("totalTickets").innerText =
-        total;
+    document.getElementById(
+        "totalTickets"
+    ).innerText = total;
 
-    document.getElementById("resolvedTickets").innerText =
-        resolved;
+    document.getElementById(
+        "resolvedTickets"
+    ).innerText = resolved;
 
-    document.getElementById("openTickets").innerText =
-        open;
+    document.getElementById(
+        "openTickets"
+    ).innerText = open;
 
-    document.getElementById("slaBreached").innerText =
-        breached;
+    document.getElementById(
+        "slaBreached"
+    ).innerText = breached;
 
-    document.getElementById("compliance").innerText =
+    document.getElementById(
+        "compliance"
+    ).innerText =
         compliance + "%";
 }
 
@@ -280,7 +288,6 @@ function exportExcel() {
     if (tickets.length === 0) {
 
         alert("No tickets available.");
-
         return;
     }
 
@@ -298,8 +305,7 @@ function exportExcel() {
         new Blob(
             [csv],
             {
-                type:
-                    "text/csv;charset=utf-8;"
+                type: "text/csv;charset=utf-8;"
             }
         );
 
